@@ -1,0 +1,60 @@
+name: Import site assets
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/import-assets.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    if: github.repository == 'Dadolinoo/dh-logix'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify assets
+        run: |
+          set -euo pipefail
+          BASE="https://raw.githubusercontent.com/Dadolinoo/autoservis-pro-releases/3baa8a3cef9c3043226c87bcfa0c8b0fcb4fd5a8/web"
+          mkdir -p assets/shots
+          fetch() {
+            local rel="$1" sha="$2"
+            curl -fsSL "$BASE/$rel" -o "$rel"
+            local got
+            got=$(sha256sum "$rel" | awk '{print $1}')
+            if [ "$got" != "$sha" ]; then
+              echo "HASH MISMATCH $rel expected $sha got $got" >&2
+              exit 1
+            fi
+            echo "ok $rel"
+          }
+          fetch assets/InterVariable.woff2 693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3
+          fetch assets/icon.png 09dc3c4c6280dbee01896db814a0dc88979a0aef570582f149963ef10a9a6bf3
+          fetch assets/logo-light.png a5ed7dfd7847ae6ca7b80510eed807cc7e9a249038f83656a031c2aa0fa4eaf9
+          fetch assets/logo-nav.png e865242d49c02574f41881e66289e89229e88b362f6dcb94e19e36168546b765
+          fetch assets/shots/izvjestaji.webp 1f937bd2bcfd417fb85e8f54676a740d00e838efe98e76e5b8e0baf69620e42b
+          fetch assets/shots/kalendar.webp 6569260f97c1da3e7bb5ba767e983d6dd4a4434f7bea6546b7dc4a7129c6f211
+          fetch assets/shots/klijenti.webp bc312973a93c70e60776d03856aae8c90efa8e2049d0a992e4daa73e71fe3814
+          fetch assets/shots/knjigovodstvo.webp d00c705a9cd4f60489a0f83e72e8f9fd46696b33c75cd8584b088a4ddec5bc5f
+          fetch assets/shots/mobilna-home.webp 2767d311502c713627fe1da08c61b1136ed75dd73ac26f469ae082cf7126a0be
+          fetch assets/shots/mobilna-nalog.webp 0a624ce3ca223d42a31d2d018c5f74a0dec2e44d3be012efb639f2b8ca54b973
+          fetch assets/shots/mobilna-nalozi.webp d3bdd93eca2afd14247ddc99d9997f01dbe87820927da5a8c73127cfeab923d5
+          fetch assets/shots/nalozi.webp e41c7003ae8d345ddb59e026514a64a56499f7fd6b89d6b506e0634c67557b24
+          fetch assets/shots/narudzba.webp a4f1948fc065d7d4317364e2b55987d80f8fb649239666d29ec5a42bba1252fb
+          fetch assets/shots/ponude-hub3.webp 9a097c55edfbcfe0bbd5962c8e9f3931ebbd25d574ff7d78aa2e5109322f8a01
+          fetch assets/shots/ponude.webp e7a8e11709cd914f1c2703572ea47a14a372264672a437aa70dc7fc5c8b80116
+          fetch assets/shots/rezultat.webp 71d07ba57c6524a0eb9593b1f87daceeeae2ce7114159b5b7da88a0b7f23a183
+          fetch assets/shots/vozila.webp 91cada0de018ff541e4aa8f9655d2f2d47d555f56a4fc8016253941a9f0ef2ce
+          fetch assets/shots/zarada.webp 5e8758976178081fc7d4183f3b096faf5724be414369c9ec0c5bc88e736f8c4e
+      - name: Commit assets
+        run: |
+          set -euo pipefail
+          git config user.name "DADO"
+          git config user.email "346683867+Dadolinoo@users.noreply.github.com"
+          git add assets
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "Dodaj slike i font javne stranice"
+          git push
