@@ -8,7 +8,7 @@ Mobilna aplikacija i ažuriranja programa ostaju u zasebnom repozitoriju (`autos
 
 ## Glavni naslov
 
-Na stranici je varijanta A (odabrao Damir, 24.12.2026.). Varijanta B zapisana je u HTML komentaru na vrhu `index.html`.
+Na stranici je varijanta A (odabrao Damir, 24.12.2026.).
 
 ## Kontaktni obrazac
 

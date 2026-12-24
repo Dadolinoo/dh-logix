@@ -4,18 +4,6 @@
   <meta charset="utf-8">
   <script>document.documentElement.classList.add("js");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!--
-    GLAVNI NASLOV – VARIJANTA A (odabrao Damir, 24.12.2026.) – trenutno na stranici:
-      Nadnaslov: Programi za autoservise i tvrtke s vozilima
-      Naslov:    Manje papira. Više posla odrađenog.
-      Podnaslov: DH-Logix vodi radionicu, vozni park i knjige na jednom mjestu, na računalu i na mobitelu. Radi i kad padne internet.
-
-    GLAVNI NASLOV – VARIJANTA B (zamjena: promijeniti tekst u <p class="eyebrow">, <h1> i <p class="lead"> u odjeljku .hero):
-      Nadnaslov: Servis · Flota · Financije
-      Naslov:    Vozila, ljudi i papiri, sve na jednom mjestu.
-      Podnaslov: Za autoservise i za svaku tvrtku koja ima vozni park. Programi dijele podatke, pa ništa ne prepisujete dvaput.
-      NAPOMENA uz B: „Programi dijele podatke” ne stavljati dok veza Servis/Računi → Financije nije objavljena u main.
-  -->
   <title>DH-Logix — Servis, Flota i Financije</title>
   <meta name="description" content="DH-Logix programi za autoservise i tvrtke s vozilima: Servis za radionicu, Flota za vozni park i Financije za dokumentaciju knjigovođi. Na računalu i na mobitelu. 15 dana besplatne probe.">
   <meta name="theme-color" content="#070b10">
@@ -218,6 +206,8 @@
     .prog.fin::before { background: linear-gradient(90deg, #8b7bff, #2f7dff); }
     .prog .tag { align-self: flex-start; font-size: 12.5px; font-weight: 650; padding: 5px 11px; border-radius: 999px; background: rgba(47, 125, 255, .16); color: #a9c9ff; }
     .prog.flota .tag { background: rgba(46, 230, 208, .12); color: #7ff2e4; }
+    .fin-status { display: inline-block; margin: 0 0 10px; font-size: 13px; font-weight: 600; color: #d6d0ff; }
+    .prog .fin-status { margin: -4px 0 10px; }
     .prog.fin .tag { background: rgba(139, 123, 255, .16); color: #c3baff; }
     .prog h3 { font-size: 1.45rem; margin: 14px 0 8px; }
     .prog > p { color: var(--muted); font-size: 15.5px; }
@@ -253,10 +243,16 @@
     .car-btn:hover { background: rgba(31, 106, 240, .55); }
     .car-btn.prev { left: 2px; }
     .car-btn.next { right: 2px; }
-    .car-dots { display: flex; justify-content: center; gap: 4px; margin-top: 14px; }
-    .car-dots button { width: 28px; height: 28px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+    .car-dots { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0; margin-top: 8px; }
+    .car-dots button { width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
     .car-dots button::before { content: ""; width: 9px; height: 9px; border-radius: 999px; background: rgba(255, 255, 255, .28); transition: transform .3s ease, opacity .3s ease; }
     .car-dots button[aria-selected="true"]::before { transform: scaleX(3.2); background: linear-gradient(90deg, var(--blue), var(--teal)); }
+    .car-controls { display: flex; justify-content: center; margin-top: 6px; }
+    .car-pause { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .18); background: #121a26; color: #e6edf5; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .car-pause:hover { background: #1a2536; }
+    .car-pause:focus-visible { outline: 2px solid #7fb0ff; outline-offset: 2px; }
+    .car-pause[disabled] { cursor: default; opacity: .7; }
+    .car-pause-ico { font-size: 11px; letter-spacing: -1px; }
     .car-progress { max-width: 200px; height: 3px; margin: 10px auto 0; border-radius: 3px; background: rgba(255, 255, 255, .08); overflow: hidden; }
     .car-progress i { display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: left center; background: linear-gradient(90deg, var(--blue), var(--teal)); }
     .car-progress.run i { animation: carprog 4.5s linear forwards; }
@@ -315,6 +311,7 @@
     .msg-row { margin-top: 18px; display: grid; gap: 16px; }
     .msg-row .btn { justify-self: start; }
     .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    .form-privacy { margin: 12px 0 0; font-size: 13.5px; color: var(--muted); }
     .form-err { margin-top: 12px; color: #ff9b9b; font-weight: 600; }
     .thanks { text-align: center; padding: 20px 0; }
     .thanks-ic { width: 52px; height: 52px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; background: rgba(46, 230, 208, .14); color: var(--teal); font-size: 26px; }
@@ -399,13 +396,12 @@
   </header>
 
   <main id="pocetak">
-    <!-- 1. Vrh -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div>
           <p class="eyebrow">Programi za autoservise i tvrtke s vozilima</p>
           <h1 id="hero-title">Manje papira. <span>Više posla odrađenog.</span></h1>
-          <p class="lead">DH-Logix vodi radionicu, vozni park i knjige na jednom mjestu, na računalu i na mobitelu. Radi i kad padne internet.</p>
+          <p class="lead">Tri programa za jednostavniji rad radionice, voznog parka i pripremu dokumentacije za knjigovođu.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#kontakt">Isprobaj 15 dana besplatno</a>
             <a class="btn btn-ghost" href="#kontakt">Dogovori prezentaciju</a>
@@ -421,26 +417,25 @@
           <div class="phone">
             <img src="assets/shots/mobilna-home.webp" alt="DH-Logix Mobilna — početni zaslon s otvorenim nalozima, demo podaci" width="800" height="1731">
           </div>
-          <div class="float-tag" aria-hidden="true"><b>Servis · Flota · Financije</b><br>računalo i mobitel</div>
+          <div class="float-tag" aria-hidden="true"><b>Servis · Flota</b><br>računalo i mobitel</div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Traka povjerenja -->
     <section class="trust" aria-label="Zašto DH-Logix">
       <div class="wrap">
         <div class="trust-bar">
           <div class="trust-item">
             <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19.5h.01"/><path d="M3 3l18 18"/></svg></span>
-            <div><b>Radi bez interneta</b><span>podaci se usklade kad se veza vrati</span></div>
+            <div><b>Radi bez interneta</b><span>Servis i Flota, nakon prve prijave</span></div>
           </div>
           <div class="trust-item">
             <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-            <div><b>Podaci u EU</b><span>uz redovne sigurnosne kopije</span></div>
+            <div><b>Podaci u EU</b><span>Servis i Flota</span></div>
           </div>
           <div class="trust-item">
             <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="13" height="10" rx="1.5"/><path d="M6 18h6"/><rect x="17" y="8" width="4.5" height="10" rx="1.2"/></svg></span>
-            <div><b>Računalo i mobitel</b><span>ured i teren vide iste podatke</span></div>
+            <div><b>Računalo i mobitel</b><span>Servis i Flota, ured i teren</span></div>
           </div>
           <div class="trust-item">
             <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>
@@ -450,7 +445,6 @@
       </div>
     </section>
 
-    <!-- 3. Tri programa -->
     <section class="section" id="programi" aria-labelledby="programi-title">
       <div class="wrap">
         <div class="section-head">
@@ -462,7 +456,7 @@
           <article class="prog glass lift reveal">
             <span class="tag">Za autoservise · Servis</span>
             <h3>DH-Logix Servis</h3>
-            <p>Radni nalozi, termini, ponude i povijest vozila. Ured radi na računalu, radionica na mobitelu.</p>
+            <p>Radni nalozi, termini, ponude i povijest vozila. Ured radi na računalu, radionica na mobitelu. Radi i bez interneta nakon prve prijave; podaci se usklade kad se veza vrati.</p>
             <ul>
               <li>Nalog od prijema vozila do naplate</li>
               <li>Ponude s HUB-3 barkodom na WhatsApp i e-mail</li>
@@ -474,19 +468,20 @@
           <article class="prog flota glass lift reveal">
             <span class="tag">Za tvrtke s vozilima · Flota</span>
             <h3>DH-Logix Flota</h3>
-            <p>Sve o svakom vozilu i poslovnici na jednom ekranu, za bilo koju djelatnost s voznim parkom.</p>
+            <p>Sve o svakom vozilu i poslovnici na jednom ekranu, za bilo koju djelatnost s voznim parkom. Radi i bez interneta nakon prve prijave; podaci se usklade kad se veza vrati.</p>
             <ul>
               <li>Podsjetnik za registraciju, osiguranje i tehnički</li>
-              <li>Putni nalozi i gorivo iz izvoda INA, DKV i OMV</li>
+              <li>Putni nalozi i uvoz izvoda kartica za gorivo (CSV/XLSX)</li>
               <li>Vozači prijavljuju kvar i štetu s mobitela</li>
               <li>Kazne, štete i kvarovi na jednom mjestu</li>
             </ul>
             <a class="more" href="#flota">Više o Floti →</a>
           </article>
           <article class="prog fin glass lift reveal">
-            <span class="tag">Dodatak · Financije</span>
+            <span class="tag">Za knjigovodstvo · Financije</span>
             <h3>DH-Logix Financije</h3>
             <p>Dokumentacija za knjigovođu u tri koraka, bez ručnog skupljanja papira.</p>
+            <p class="fin-status">Testna verzija · program za Windows</p>
             <ul>
               <li>Računi, plaćanja i podaci za PDV na jednom mjestu</li>
               <li>Uvoz izvoda banke</li>
@@ -500,7 +495,6 @@
     </section>
 
 
-    <!-- Klizač: pregled programa (automatsko izmjenjivanje, kao na prijašnjoj stranici) -->
     <section class="section program-preview" id="pregled-programa" aria-labelledby="pregled-title">
       <div class="wrap">
         <div class="section-head">
@@ -543,8 +537,8 @@
             <figcaption><strong>Servis · Mobilna aplikacija</strong><span>Mehaničari u radionici otvaraju naloge i bilježe rad s mobitela.</span></figcaption>
           </figure>
           <figure class="car-slide" role="group" aria-roledescription="slajd" aria-label="9 / 11">
-            <div class="gframe"><div class="gframe-bar" aria-hidden="true"><i></i><i></i><i></i><span>DH-Logix Financije · Nadzorna ploča</span></div><div class="car-frame-img"><img loading="lazy" src="assets/shots/knjigovodstvo.webp" alt="DH-Logix Financije — nadzorna ploča s računima, bankom i izvozom za knjigovođu, demo podaci" width="1920" height="1200" decoding="async"></div></div>
-            <figcaption><strong>Financije · Nadzorna ploča</strong><span>Računi, plaćanja i podaci za PDV na jednom mjestu, uz izvoz za knjigovođu.</span></figcaption>
+            <div class="gframe"><div class="gframe-bar" aria-hidden="true"><i></i><i></i><i></i><span>DH-Logix Financije · Izvoz za knjigovođu</span></div><div class="car-frame-img"><img loading="lazy" src="assets/shots/financije-izvoz.webp" alt="DH-Logix Financije — izvoz za knjigovođu s popisom dokumenata i ZIP paketom, demo podaci" width="1600" height="1000" decoding="async"></div></div>
+            <figcaption><strong>Financije · Izvoz za knjigovođu</strong><span>Odaberite dokumente i izvezite ZIP paket za knjigovođu.</span></figcaption>
           </figure>
           <figure class="car-slide" role="group" aria-roledescription="slajd" aria-label="10 / 11">
             <div class="gframe"><div class="gframe-bar" aria-hidden="true"><i></i><i></i><i></i><span>DH-Logix Flota · Pregled poslovnice</span></div><div class="car-frame-img"><img loading="lazy" src="assets/shots/flota-poslovnica.webp" alt="DH-Logix Flota — pregled voditelja poslovnice sa stavkama koje traže pažnju, demo podaci" width="1920" height="1159" decoding="async"></div></div>
@@ -559,12 +553,12 @@
             <button class="car-btn next" type="button" aria-label="Sljedeći slajd">›</button>
           </div>
           <div class="car-dots" role="tablist" aria-label="Odabir slajda"></div>
+          <div class="car-controls"><button class="car-pause" type="button" aria-pressed="false"><span class="car-pause-ico" aria-hidden="true">❚❚</span><span class="car-pause-txt">Pauziraj</span></button></div>
           <div class="car-progress" aria-hidden="true"><i></i></div>
         </div>
       </div>
     </section>
 
-    <!-- 4. Servis -->
     <section class="section" id="servis" aria-labelledby="servis-title">
       <div class="wrap split">
         <figure class="gframe shot reveal">
@@ -588,7 +582,6 @@
       </div>
     </section>
 
-    <!-- 5. Flota -->
     <section class="section" id="flota" aria-labelledby="flota-title">
       <div class="wrap split rev">
         <div class="copy">
@@ -598,7 +591,7 @@
           <ul class="feat-list">
             <li><b>Rokovi</b> — podsjetnici za registraciju, osiguranje i tehnički pregled.</li>
             <li><b>Putni nalozi</b> — vozač otvara i zatvara vožnju na mobitelu.</li>
-            <li><b>Gorivo iz izvoda INA, DKV i OMV</b> — mjesečni izvodi kartica uvoze se u program.</li>
+            <li><b>Uvoz izvoda kartica za gorivo (CSV/XLSX)</b> — mjesečni izvodi kartica uvoze se u program.</li>
             <li><b>Aplikacija za vozače</b> — prijava kvara i štete, unos kilometara i točenja s mobitela.</li>
           </ul>
         </div>
@@ -610,16 +603,16 @@
       </div>
     </section>
 
-    <!-- 6. Financije -->
     <section class="section" id="financije" aria-labelledby="financije-title">
       <div class="wrap split">
         <figure class="gframe shot reveal">
-          <div class="gframe-bar" aria-hidden="true"><i></i><i></i><i></i><span>DH-Logix Financije · Nadzorna ploča</span></div>
-          <img src="assets/shots/knjigovodstvo.webp" alt="DH-Logix Financije — nadzorna ploča s računima, bankom i izvozom za knjigovođu, demo podaci" width="1920" height="1200" loading="lazy" decoding="async">
-          <figcaption>Financije · Nadzorna ploča (demo podaci)</figcaption>
+          <div class="gframe-bar" aria-hidden="true"><i></i><i></i><i></i><span>DH-Logix Financije · Izvoz za knjigovođu</span></div>
+          <img src="assets/shots/financije-izvoz.webp" alt="DH-Logix Financije — izvoz za knjigovođu s popisom dokumenata i ZIP paketom, demo podaci" width="1600" height="1000" loading="lazy" decoding="async">
+          <figcaption>Financije · Izvoz za knjigovođu (demo podaci)</figcaption>
         </figure>
         <div class="copy">
           <span class="eyebrow">DH-Logix Financije</span>
+          <p class="fin-status">Testna verzija · program za Windows</p>
           <h2 id="financije-title">Dokumentacija za knjigovođu u 3 koraka</h2>
           <ol class="steps">
             <li>Odaberite razdoblje.</li>
@@ -631,7 +624,6 @@
       </div>
     </section>
 
-    <!-- 7. Cijene -->
     <section class="section" id="cijene" aria-labelledby="cijene-title">
       <div class="wrap">
         <div class="section-head">
@@ -663,7 +655,6 @@
       </div>
     </section>
 
-    <!-- 8. Kontakt -->
     <section class="section" id="kontakt" aria-labelledby="kontakt-title">
       <div class="wrap">
         <div class="section-head">
@@ -705,6 +696,7 @@
               <button class="btn btn-primary" type="submit">Pošalji upit</button>
             </div>
             <p class="form-err" id="form-err" role="alert" hidden>Pokušajte ponovno ili nas kontaktirajte kasnije</p>
+            <p class="form-privacy">Vaše podatke koristimo samo za odgovor na upit.</p>
           </form>
         </div>
       </div>
@@ -824,7 +816,8 @@
       var slides = [].slice.call(c.querySelectorAll(".car-slide"));
       var dotsEl = c.querySelector(".car-dots");
       var prog = c.querySelector(".car-progress");
-      var n = slides.length, i = 0, timer = null, paused = false, inView = false, DELAY = 4500;
+      var n = slides.length, i = 0, timer = null, paused = false, userPaused = false, inView = false, DELAY = 4500;
+      var pauseBtn = c.querySelector(".car-pause");
       var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
       function load(k) {
         var im = slides[(k + n) % n].querySelector("img[data-src]");
@@ -854,23 +847,42 @@
       function schedule() {
         clearTimeout(timer);
         prog.classList.remove("run");
-        if (reduce || paused || !inView) return;
+        if (reduce || paused || userPaused || !inView) return;
         void prog.offsetWidth;
         prog.classList.add("run");
         timer = setTimeout(function () { go(i + 1); }, DELAY);
       }
       function pause(p) {
         paused = p;
+        if (!p && userPaused) return;
         c.classList.toggle("paused", p);
         if (p) { clearTimeout(timer); prog.classList.remove("run"); }
         else schedule();
+      }
+      function syncPauseBtn() {
+        if (!pauseBtn) return;
+        var stopped = userPaused || reduce;
+        pauseBtn.setAttribute("aria-pressed", stopped ? "true" : "false");
+        pauseBtn.querySelector(".car-pause-txt").textContent = stopped ? "Nastavi" : "Pauziraj";
+        pauseBtn.querySelector(".car-pause-ico").textContent = stopped ? "\u25B6" : "\u275A\u275A";
+        if (reduce) { pauseBtn.disabled = true; pauseBtn.title = "Kliza\u010d se ne pomi\u010de sam jer je uklju\u010deno \u201eSmanji pokrete\u201d"; }
+      }
+      if (pauseBtn) {
+        pauseBtn.onclick = function () {
+          if (reduce) return;
+          userPaused = !userPaused;
+          if (userPaused) { clearTimeout(timer); prog.classList.remove("run"); c.classList.add("paused"); }
+          else { c.classList.remove("paused"); schedule(); }
+          syncPauseBtn();
+        };
+        syncPauseBtn();
       }
       c.querySelector(".prev").onclick = function () { go(i - 1, true); };
       c.querySelector(".next").onclick = function () { go(i + 1, true); };
       c.addEventListener("mouseenter", function () { pause(true); });
       c.addEventListener("mouseleave", function () { pause(false); });
-      c.addEventListener("focusin", function () { pause(true); });
-      c.addEventListener("focusout", function () { pause(false); });
+      c.addEventListener("focusin", function (e) { if (e.target === pauseBtn) return; pause(true); });
+      c.addEventListener("focusout", function (e) { if (e.target === pauseBtn) return; pause(false); });
       c.addEventListener("keydown", function (e) {
         if (e.key === "ArrowLeft") { go(i - 1, true); e.preventDefault(); }
         if (e.key === "ArrowRight") { go(i + 1, true); e.preventDefault(); }
