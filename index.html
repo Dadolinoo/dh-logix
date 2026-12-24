@@ -5,7 +5,7 @@
   <script>document.documentElement.classList.add("js");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DH-Logix — Servis, Flota i Financije</title>
-  <meta name="description" content="DH-Logix programi za autoservise i tvrtke s vozilima: Servis za radionicu, Flota za vozni park i Financije za dokumentaciju knjigovođi. Na računalu i na mobitelu. 15 dana besplatne probe.">
+  <meta name="description" content="DH-Logix programi za autoservise i tvrtke s vozilima: Servis za radionicu, Flota za vozni park i Financije za dokumentaciju knjigovođi. Servis i Flota rade na računalu i na mobitelu. 15 dana besplatne probe.">
   <meta name="theme-color" content="#070b10">
   <link rel="canonical" href="https://dadolinoo.github.io/dh-logix/">
   <meta property="og:url" content="https://dadolinoo.github.io/dh-logix/">
@@ -251,7 +251,7 @@
     .car-pause { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .18); background: #121a26; color: #e6edf5; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
     .car-pause:hover { background: #1a2536; }
     .car-pause:focus-visible { outline: 2px solid #7fb0ff; outline-offset: 2px; }
-    .car-pause[disabled] { cursor: default; opacity: .7; }
+    .car-pause[hidden] { display: none; }
     .car-pause-ico { font-size: 11px; letter-spacing: -1px; }
     .car-progress { max-width: 200px; height: 3px; margin: 10px auto 0; border-radius: 3px; background: rgba(255, 255, 255, .08); overflow: hidden; }
     .car-progress i { display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: left center; background: linear-gradient(90deg, var(--blue), var(--teal)); }
@@ -350,7 +350,7 @@
       .section { padding: 60px 0; }
       .hero { padding: 44px 0 24px; }
       .feat-list.two { grid-template-columns: 1fr; }
-      .car-btn { width: 42px; height: 42px; font-size: 24px; }
+      .car-btn { width: 44px; height: 44px; font-size: 24px; }
     }
     @media (max-width: 520px) {
       .wrap { width: min(calc(100% - 28px), var(--max)); }
@@ -537,11 +537,11 @@
             <figcaption><strong>Servis · Mobilna aplikacija</strong><span>Mehaničari u radionici otvaraju naloge i bilježe rad s mobitela.</span></figcaption>
           </figure>
           <figure class="car-slide" role="group" aria-roledescription="slajd" aria-label="9 / 11">
-            <div class="gframe"><div class="gframe-bar" aria-hidden="true"><i></i><i></i><i></i><span>DH-Logix Financije · Izvoz za knjigovođu</span></div><div class="car-frame-img"><img loading="lazy" src="assets/shots/financije-izvoz.webp" alt="DH-Logix Financije — izvoz za knjigovođu s popisom dokumenata i ZIP paketom, demo podaci" width="1600" height="1000" decoding="async"></div></div>
+            <div class="gframe"><div class="gframe-bar" aria-hidden="true"><i></i><i></i><i></i><span>DH-Logix Financije · Izvoz za knjigovođu</span></div><div class="car-frame-img"><img loading="lazy" src="assets/shots/financije-izvoz.webp" alt="DH-Logix Financije — izvoz za knjigovođu s popisom dokumenata i ZIP paketom, demo podaci" width="1600" height="1192" decoding="async"></div></div>
             <figcaption><strong>Financije · Izvoz za knjigovođu</strong><span>Odaberite dokumente i izvezite ZIP paket za knjigovođu.</span></figcaption>
           </figure>
           <figure class="car-slide" role="group" aria-roledescription="slajd" aria-label="10 / 11">
-            <div class="gframe"><div class="gframe-bar" aria-hidden="true"><i></i><i></i><i></i><span>DH-Logix Flota · Pregled poslovnice</span></div><div class="car-frame-img"><img loading="lazy" src="assets/shots/flota-poslovnica.webp" alt="DH-Logix Flota — pregled voditelja poslovnice sa stavkama koje traže pažnju, demo podaci" width="1920" height="1159" decoding="async"></div></div>
+            <div class="gframe"><div class="gframe-bar" aria-hidden="true"><i></i><i></i><i></i><span>DH-Logix Flota · Pregled poslovnice</span></div><div class="car-frame-img"><img loading="lazy" src="assets/shots/flota-poslovnica.webp" alt="DH-Logix Flota — pregled Uprave za sve poslovnice sa stavkama koje traže pažnju, demo podaci" width="1920" height="1159" decoding="async"></div></div>
             <figcaption><strong>Flota · Pregled poslovnice</strong><span>Istekle registracije, osiguranja i tehnički pregledi, vozila i sljedeći rokovi na jednom ekranu.</span></figcaption>
           </figure>
           <figure class="car-slide" role="group" aria-roledescription="slajd" aria-label="11 / 11">
@@ -597,7 +597,7 @@
         </div>
         <figure class="gframe shot reveal">
           <div class="gframe-bar" aria-hidden="true"><i></i><i></i><i></i><span>DH-Logix Flota · Pregled poslovnice</span></div>
-          <img src="assets/shots/flota-poslovnica.webp" alt="DH-Logix Flota — pregled voditelja poslovnice sa stavkama koje traže pažnju, demo podaci" width="1920" height="1159" loading="lazy" decoding="async">
+          <img src="assets/shots/flota-poslovnica.webp" alt="DH-Logix Flota — pregled Uprave za sve poslovnice sa stavkama koje traže pažnju, demo podaci" width="1920" height="1159" loading="lazy" decoding="async">
           <figcaption>Flota · pregled poslovnice sa stavkama koje traže pažnju (demo podaci)</figcaption>
         </figure>
       </div>
@@ -607,7 +607,7 @@
       <div class="wrap split">
         <figure class="gframe shot reveal">
           <div class="gframe-bar" aria-hidden="true"><i></i><i></i><i></i><span>DH-Logix Financije · Izvoz za knjigovođu</span></div>
-          <img src="assets/shots/financije-izvoz.webp" alt="DH-Logix Financije — izvoz za knjigovođu s popisom dokumenata i ZIP paketom, demo podaci" width="1600" height="1000" loading="lazy" decoding="async">
+          <img src="assets/shots/financije-izvoz.webp" alt="DH-Logix Financije — izvoz za knjigovođu s popisom dokumenata i ZIP paketom, demo podaci" width="1600" height="1192" loading="lazy" decoding="async">
           <figcaption>Financije · Izvoz za knjigovođu (demo podaci)</figcaption>
         </figure>
         <div class="copy">
@@ -816,7 +816,12 @@
       var slides = [].slice.call(c.querySelectorAll(".car-slide"));
       var dotsEl = c.querySelector(".car-dots");
       var prog = c.querySelector(".car-progress");
-      var n = slides.length, i = 0, timer = null, paused = false, userPaused = false, inView = false, DELAY = 4500;
+      var n = slides.length, i = 0, timer = null, userPaused = false, inView = false, DELAY = 4500;
+      // MW4b: odvojena stanja — pauza traje dok je BILO KOJE od hover/focus/touch aktivno
+      var hold = { hover: false, focus: false, touch: false };
+      var focusEl = null, resumedOnBtn = false;
+      // fokus na samom gumbu nakon ručnog „Nastavi” ne drži pauzu (korisnik je izričito nastavio); hover/touch i dalje drže
+      function held() { return hold.hover || hold.touch || (hold.focus && !(resumedOnBtn && focusEl === pauseBtn)); }
       var pauseBtn = c.querySelector(".car-pause");
       var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
       function load(k) {
@@ -847,42 +852,41 @@
       function schedule() {
         clearTimeout(timer);
         prog.classList.remove("run");
-        if (reduce || paused || userPaused || !inView) return;
+        if (reduce || held() || userPaused || !inView) return;
         void prog.offsetWidth;
         prog.classList.add("run");
         timer = setTimeout(function () { go(i + 1); }, DELAY);
       }
-      function pause(p) {
-        paused = p;
+      function syncHold() {
+        var p = held();
         if (!p && userPaused) return;
-        c.classList.toggle("paused", p);
+        c.classList.toggle("paused", p || userPaused);
         if (p) { clearTimeout(timer); prog.classList.remove("run"); }
         else schedule();
       }
       function syncPauseBtn() {
         if (!pauseBtn) return;
-        var stopped = userPaused || reduce;
-        pauseBtn.setAttribute("aria-pressed", stopped ? "true" : "false");
-        pauseBtn.querySelector(".car-pause-txt").textContent = stopped ? "Nastavi" : "Pauziraj";
-        pauseBtn.querySelector(".car-pause-ico").textContent = stopped ? "\u25B6" : "\u275A\u275A";
-        if (reduce) { pauseBtn.disabled = true; pauseBtn.title = "Kliza\u010d se ne pomi\u010de sam jer je uklju\u010deno \u201eSmanji pokrete\u201d"; }
+        pauseBtn.hidden = reduce;
+        pauseBtn.setAttribute("aria-pressed", userPaused ? "true" : "false");
+        pauseBtn.querySelector(".car-pause-txt").textContent = userPaused ? "Nastavi" : "Pauziraj";
+        pauseBtn.querySelector(".car-pause-ico").textContent = userPaused ? "\u25B6" : "\u275A\u275A";
       }
       if (pauseBtn) {
         pauseBtn.onclick = function () {
           if (reduce) return;
           userPaused = !userPaused;
           if (userPaused) { clearTimeout(timer); prog.classList.remove("run"); c.classList.add("paused"); }
-          else { c.classList.remove("paused"); schedule(); }
+          else { resumedOnBtn = document.activeElement === pauseBtn; c.classList.toggle("paused", held()); schedule(); }
           syncPauseBtn();
         };
         syncPauseBtn();
       }
       c.querySelector(".prev").onclick = function () { go(i - 1, true); };
       c.querySelector(".next").onclick = function () { go(i + 1, true); };
-      c.addEventListener("mouseenter", function () { pause(true); });
-      c.addEventListener("mouseleave", function () { pause(false); });
-      c.addEventListener("focusin", function (e) { if (e.target === pauseBtn) return; pause(true); });
-      c.addEventListener("focusout", function (e) { if (e.target === pauseBtn) return; pause(false); });
+      c.addEventListener("mouseenter", function () { hold.hover = true; syncHold(); });
+      c.addEventListener("mouseleave", function () { hold.hover = false; syncHold(); });
+      c.addEventListener("focusin", function (e) { hold.focus = true; focusEl = e.target; if (e.target !== pauseBtn) resumedOnBtn = false; syncHold(); });
+      c.addEventListener("focusout", function (e) { if (e.relatedTarget && c.contains(e.relatedTarget)) return; hold.focus = false; focusEl = null; resumedOnBtn = false; syncHold(); });
       c.addEventListener("keydown", function (e) {
         if (e.key === "ArrowLeft") { go(i - 1, true); e.preventDefault(); }
         if (e.key === "ArrowRight") { go(i + 1, true); e.preventDefault(); }
@@ -892,7 +896,7 @@
         x0 = e.touches[0].clientX;
         y0 = e.touches[0].clientY;
         clearTimeout(resumeT);
-        pause(true);
+        hold.touch = true; syncHold();
       }, { passive: true });
       c.addEventListener("touchend", function (e) {
         if (x0 !== null) {
@@ -901,7 +905,7 @@
           if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(i + (dx < 0 ? 1 : -1), true);
         }
         x0 = null;
-        resumeT = setTimeout(function () { pause(false); }, 6000);
+        resumeT = setTimeout(function () { hold.touch = false; syncHold(); }, 6000);
       }, { passive: true });
       document.addEventListener("visibilitychange", function () {
         if (document.hidden) clearTimeout(timer);
