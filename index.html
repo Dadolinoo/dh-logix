@@ -551,7 +551,7 @@
             <span class="tag">Za knjigovodstvo · Financije</span>
             <h3>DH-Logix Financije</h3>
             <p>Dokumentacija za knjigovođu u tri koraka, bez ručnog skupljanja papira.</p>
-            <p class="fin-status">Testna verzija · program za Windows</p>
+            <p class="fin-status">U pripremi · Javi mi kad izađe</p>
             <ul>
               <li>Računi, plaćanja i podaci za PDV na jednom mjestu</li>
               <li>Uvoz izvoda banke</li>
@@ -682,7 +682,7 @@
         </figure>
         <div class="copy">
           <span class="eyebrow">DH-Logix Financije</span>
-          <p class="fin-status">Testna verzija · program za Windows</p>
+          <p class="fin-status">U pripremi · Javi mi kad izađe</p>
           <h2 id="financije-title">Dokumentacija za knjigovođu u 3 koraka</h2>
           <ol class="steps">
             <li>Odaberite razdoblje.</li>
@@ -731,7 +731,7 @@
                 <output class="cnt" id="flota-broj" for="flota-vozila">10 vozila</output>
               </div>
               <input type="range" id="flota-vozila" min="1" max="101" step="1" value="10" aria-describedby="flota-rezultat">
-              <div class="calc-scale" aria-hidden="true"><span>1</span><span>10</span><span>50</span><span>100</span><span>100+</span></div>
+              <div class="calc-scale" aria-hidden="true"><span>1</span><span>100+</span></div>
               <div class="calc-res" id="flota-rezultat" aria-live="polite">
                 <span class="cm" id="flota-mj">29 € / mj</span>
                 <span class="cy" id="flota-god">Godišnje: 290 € / god</span>
@@ -742,8 +742,8 @@
           </article>
           <article class="price glass lift reveal">
             <h3>DH-Logix Financije</h3>
-            <p class="amt">0 €</p>
-            <p class="amt-alt"><b>Probna verzija</b> · program za Windows</p>
+            <p class="amt">U pripremi</p>
+            <p class="amt-alt"><b>Javi mi kad izađe</b></p>
             <p class="for">Dokumentacija za knjigovođu u tri koraka.</p>
             <ul>
               <li>Bez automatske naplate</li>
@@ -760,7 +760,7 @@
           </div>
           <div class="bundle-calc" aria-live="polite">
             <span class="bl" id="paket-opis">Za Servis i Flotu s 10 vozila</span>
-            <span class="bp"><s id="paket-puno">78 €</s> <span id="paket-mj">62,40 €</span> <small>/ mj</small></span>
+            <span class="bp"><s id="paket-puno">78 €</s> <span id="paket-mj">62,40 €</span> <small id="paket-mj-jed">/ mj</small></span>
             <span class="bd" id="paket-detalj">Servis 49 € + Flota 29 € = 78 €, uz −20 %.</span>
           </div>
         </div>
@@ -782,13 +782,7 @@
           <details class="glass">
             <summary>Što je s fiskalizacijom i eRačunom?</summary>
             <div class="fa">
-              <p>Svaki program danas radi svoj dio posla:</p>
-              <ul>
-                <li><b>DH-Logix Servis</b> — radni nalozi i ponude.</li>
-                <li><b>DH-Logix Računi</b> — eRačun preko ePoslovanja (Pondi) za poslovanje između tvrtki (B2B).</li>
-                <li><b>DH-Logix Flota</b> — evidencija vozila i putnih naloga.</li>
-              </ul>
-              <p>Ako niste sigurni što vam treba, pošaljite upit i odgovorit ćemo vam za vaš slučaj.</p>
+              <p>Servis izrađuje radne naloge i ponude. Za fiskalizaciju i eRačune javite nam se pa ćemo dogovoriti što je moguće u vašem slučaju.</p>
             </div>
           </details>
           <details class="glass">
@@ -800,8 +794,8 @@
           <details class="glass">
             <summary>Što ako mi kasnije zatreba podrška?</summary>
             <div class="fa">
-              <p>Podrška je uređena ugovorom o podršci. Programe redovito ažuriramo, a prije izdavanja prolaze automatske provjere i testove.</p>
-              <p>Podrška je putem e-maila, a odgovaramo u roku od 2 radna dana.</p>
+              <p>Programe redovito ažuriramo, a prije izdavanja prolaze automatske provjere i testove. Vrijede redovito održavanje i uvjeti korištenja.</p>
+              <p>Dostupna je e-mail podrška (odgovor u pravilu unutar 2 radna dana).</p>
             </div>
           </details>
           <details class="glass">
@@ -815,7 +809,8 @@
             <summary>Na kojim uređajima rade programi?</summary>
             <div class="fa">
               <ul>
-                <li><b>Windows</b> — DH-Logix Servis, Financije i Računi.</li>
+                <li><b>Windows</b> — DH-Logix Servis.</li>
+                <li><b>U pripremi</b> — DH-Logix Financije.</li>
                 <li><b>Mobitel i preglednik (PWA)</b> — DH-Logix Flota i Mobilna aplikacija.</li>
               </ul>
             </div>
@@ -1116,6 +1111,7 @@
       var pPuno = document.getElementById("paket-puno");
       var pMj = document.getElementById("paket-mj");
       var pDetalj = document.getElementById("paket-detalj");
+      var pJed = document.getElementById("paket-mj-jed");
       var SERVIS = 49, OSNOVA = 29, UKLJUCENO = 10, DODATNO = 2, NAJVISE = 100, POPUST = 0.2;
       function eur(x) {
         var c = Math.round(x * 100), w = Math.floor(c / 100), f = c % 100;
@@ -1140,6 +1136,7 @@
           pOpis.textContent = "Paket Servis + Flota za više od 100 vozila";
           pPuno.hidden = true;
           pMj.textContent = "Ponuda na upit";
+          pJed.hidden = true;
           pDetalj.textContent = "Pošaljite upit i pripremit ćemo ponudu za paket.";
           return;
         }
@@ -1157,6 +1154,7 @@
         pPuno.hidden = false;
         pPuno.textContent = eur(puno);
         pMj.textContent = eur(paket);
+        pJed.hidden = false;
         pDetalj.textContent = "Servis 49 € + Flota " + eur(f) + " = " + eur(puno) + ", uz −20 %.";
       }
       slider.addEventListener("input", osvjezi);
